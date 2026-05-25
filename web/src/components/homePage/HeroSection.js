@@ -73,6 +73,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero1.jpg"
                         alt="Cybersecurity"
+                        loading="eager"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -84,6 +85,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero2.png"
                         alt="Software Engineering"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -95,6 +97,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero3.jpg"
                         alt="digital infrastructure"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -106,6 +109,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero4.jpg"
                         alt="Web Hosting"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}

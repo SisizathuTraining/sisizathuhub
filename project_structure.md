@@ -4552,8 +4552,7 @@ const MarqueeWrapper = styled.section`
       width: 40px;
       height: 40px;
       object-fit: contain;
-      filter: grayscale(100%) brightness(0.7);
-      opacity: 0.5;
+      opacity: 0.3;
       transition: all 0.3s ease;
     }
 
@@ -4572,7 +4571,6 @@ const MarqueeWrapper = styled.section`
     &:hover {
       transform: scale(1.1);
       img {
-        filter: grayscale(0%) drop-shadow(0 0 8px var(--primary));
         opacity: 1;
       }
       span {
@@ -5315,18 +5313,27 @@ import React from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const pulseGlow = keyframes`
-  0% { box-shadow: 0 0 5px rgba(0, 174, 239, 0.1), 0 0 10px rgba(0, 174, 239, 0.1); opacity: 0.5; }
-  100% { box-shadow: 0 0 15px rgba(0, 174, 239, 0.5), 0 0 25px rgba(0, 174, 239, 0.3); opacity: 1; }
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
 `;
 
 const DividerWrapper = styled.div`
+  position: relative;
   width: 80%;
   max-width: 800px;
   height: 2px;
   margin: 5rem auto;
   background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
   border-radius: 50%;
-  animation: ${pulseGlow} 2s infinite alternate;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 15px rgba(0, 174, 239, 0.5), 0 0 25px rgba(0, 174, 239, 0.3);
+    animation: ${pulseGlow} 2s infinite alternate;
+  }
 `;
 
 export default function SectionDivider() {
@@ -5407,7 +5414,6 @@ const IconWrapper = styled.div`
   img {
     width: clamp(24px, 5vw, 36px);
     height: clamp(24px, 5vw, 36px);
-    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.8));
     opacity: 0.9;
   }
 `;
@@ -6296,26 +6302,29 @@ const GlobalStyles = createGlobalStyle`
     color: var(--white-1);
     -webkit-font-smoothing: antialiased;
 
-    /* MODERN MESH & GRID BACKGROUND */
     background-color: var(--black-1);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    
     background-image: 
-      /* Ultra-subtle wider grid */
       linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-      /* Modern glowing orbs */
       radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
       radial-gradient(circle at 85% 100%, rgba(0, 229, 255, 0.1) 0%, transparent 40%),
-      /* Base overlay */
       linear-gradient(to bottom, transparent, var(--black-1)),
       url(${bgImage});
       
     background-size: 
-      60px 60px, 60px 60px, /* Sizing for the grid */
-      100% 100%, 100% 100%, /* Sizing for the glows */
+      60px 60px, 60px 60px,
+      100% 100%, 100% 100%,
       100% 100%,            
       cover;                
-      
-    background-attachment: fixed;
     background-position: center center;
     background-repeat: no-repeat;
   }
@@ -6742,8 +6751,8 @@ export const TopCategoriesStyles = styled.div`
     .card-icon { background: rgba(0, 174, 239, 0.2); color: var(--primary); }
   }
 
-  .card-depth-1 { filter: brightness(0.7) blur(0.5px); }
-  .card-depth-2 { filter: brightness(0.4) blur(1.5px); }
+  .card-depth-1 { filter: brightness(0.7); }
+  .card-depth-2 { filter: brightness(0.4); }
 
   .card-header {
     display: flex;

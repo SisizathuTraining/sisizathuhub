@@ -4,6 +4,8 @@ const SearchModalContext = createContext();
 
 const SearchModalContextProvider = ({ children }) => {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [searchIndexStore, setSearchIndexStore] = useState(null); // NEW: Holds the fetched index data
+
   const initialValue = useMemo(
     () => ({
       isSearchModalOpen,
@@ -13,8 +15,10 @@ const SearchModalContextProvider = ({ children }) => {
       closeSearchModal: () => {
         setIsSearchModalOpen(false);
       },
+      searchIndexStore, // Expose state
+      setSearchIndexStore, // Expose setter
     }),
-    [isSearchModalOpen]
+    [isSearchModalOpen, searchIndexStore]
   );
 
   return (
