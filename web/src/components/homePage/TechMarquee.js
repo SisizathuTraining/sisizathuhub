@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 
 const scroll = keyframes`
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 `;
 
 const MarqueeWrapper = styled.section`
@@ -17,7 +17,6 @@ const MarqueeWrapper = styled.section`
   display: flex;
   align-items: center;
 
-  /* Edge fading masks for that high-end feel */
   &::before, &::after {
     content: '';
     position: absolute;
@@ -39,10 +38,11 @@ const MarqueeWrapper = styled.section`
   .marquee-track {
     display: flex;
     width: fit-content;
-    animation: ${scroll} 60s linear infinite; /* Slower for massive icon sets */
+    animation: ${scroll} 40s linear infinite;
     gap: 6rem;
     padding-left: 6rem;
     align-items: center;
+    will-change: transform; /* Force hardware acceleration */
 
     &:hover {
       animation-play-state: paused;
@@ -56,15 +56,16 @@ const MarqueeWrapper = styled.section`
     justify-content: center;
     gap: 1.5rem;
     min-width: 60px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s ease;
+    will-change: transform;
     
     img {
       width: 40px;
       height: 40px;
       object-fit: contain;
-      filter: grayscale(100%) brightness(0.8);
-      opacity: 0.4;
-      transition: all 0.4s ease;
+      filter: grayscale(100%) brightness(0.7);
+      opacity: 0.5;
+      transition: all 0.3s ease;
     }
 
     span {
@@ -75,14 +76,14 @@ const MarqueeWrapper = styled.section`
       letter-spacing: 2px;
       opacity: 0;
       transform: translateY(10px);
-      transition: all 0.4s ease;
+      transition: all 0.3s ease;
       white-space: nowrap;
     }
 
     &:hover {
-      transform: scale(1.2);
+      transform: scale(1.1);
       img {
-        filter: grayscale(0%) drop-shadow(0 0 10px var(--primary));
+        filter: grayscale(0%) drop-shadow(0 0 8px var(--primary));
         opacity: 1;
       }
       span {
@@ -99,14 +100,15 @@ export default function TechMarquee() {
 
   useEffect(() => {
     try {
-      // Logic mirrored from TechSphere to grab EVERY SVG in the folder
       const context = require.context('../../images/svgs', false, /\.svg$/);
       const paths = context.keys().map(key => ({
         path: context(key),
-        // Extract a clean name (e.g., "./react.svg" -> "react")
         name: key.split('/').pop().split('.')[0]
       }));
-      setIcons(paths);
+      
+      // Shuffle array and pick 15 items to prevent DOM overload
+      const shuffled = paths.sort(() => 0.5 - Math.random()).slice(0, 15);
+      setIcons(shuffled);
     } catch (err) {
       console.error("Marquee Icon Load Error:", err);
     }
@@ -114,7 +116,7 @@ export default function TechMarquee() {
 
   if (icons.length === 0) return null;
 
-  // We triple the array to ensure there's no visible "reset" during the infinite scroll
+  // We triple the array to ensure seamless infinite scrolling
   const displayIcons = [...icons, ...icons, ...icons];
 
   return (

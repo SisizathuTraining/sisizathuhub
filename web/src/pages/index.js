@@ -15,22 +15,22 @@ const IndexPage = () => (
     
     <HeroSection />
     
-    {/* Infinite Scrolling Tech Stack to build immediate trust */}
+    {/* Trust Bar right under Hero */}
     <TechMarquee />
     
-    <div className="container" style={{ marginTop: '8rem' }}>
-      <TechSphere />
-    </div>
-
     <div className="container" style={{ marginTop: '5rem' }}>
       <TopCategories />
+    </div>
+
+    {/* The TechSphere now acts as a stunning standalone 3D visual transition */}
+    <div className="container" style={{ margin: '6rem auto' }}>
+      <TechSphere />
     </div>
 
     <div className="container">
       <PricingServices />
     </div>
 
-    {/* Using just one strategic divider to separate "Sales" from "Content" */}
     <SectionDivider />
 
     <div className="container">
@@ -39,12 +39,6 @@ const IndexPage = () => (
 
     <div className="container">
       <ContactSection />
-    </div>
-
-     <SectionDivider />
-
-    <div className="container">
-      <TechSphere />
     </div>
   </>
 );

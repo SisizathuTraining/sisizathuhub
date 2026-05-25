@@ -1,11 +1,11 @@
 # Project Overview
 
 ## Project Summary
-- Total Files (tracked): 118
+- Total Files (tracked): 119
 
 ### Language Breakdown
-- JavaScript: 104 files (88.1%)
-- JSON: 12 files (10.2%)
+- JavaScript: 105 files (88.2%)
+- JSON: 12 files (10.1%)
 - Markdown: 2 files (1.7%)
 
 ## Project Structure
@@ -75,6 +75,7 @@
 │   │   │   │   ├── 🟨 FeaturedBlogs.js
 │   │   │   │   ├── 🟨 HeroSection.js
 │   │   │   │   ├── 🟨 PricingServices.js
+│   │   │   │   ├── 🟨 TechMarquee.js
 │   │   │   │   └── 🟨 TopCategories.js
 │   │   │   ├── 📁 search
 │   │   │   │   ├── 🟨 SearchField.js
@@ -3966,17 +3967,17 @@ function FeaturedBlogs() {
     prefix: item._type === "publication" ? "publications" : "spotlight",
   }));
 
-  return (
-    <FeaturedBlogsStyles>
-      <SectionTitle className="centre__text">
-        The Pulse of Digital Evolution
-      </SectionTitle>
-      <ParagraphText className="featuredBlogs__text">
-        Technology never stands still, and neither should your business. Explore the projects, partnerships, and strategic initiatives that are redefining how Sisizathu Hub scales and secures the enterprises of tomorrow.
-      </ParagraphText>
-      <BlogGrid blogs={spotlightBlogs} />
-    </FeaturedBlogsStyles>
-  );
+ return (
+      <FeaturedBlogsStyles>
+        <SectionTitle className="centre__text">
+          Intelligence & Case Studies
+        </SectionTitle>
+        <ParagraphText className="featuredBlogs__text" style={{margin: '0 auto 4rem auto', textAlign: 'center'}}>
+          Explore our latest insights, cybersecurity threat analyses, and software engineering case studies. See how we are actively redefining the digital landscape.
+        </ParagraphText>
+        <BlogGrid blogs={spotlightBlogs} />
+      </FeaturedBlogsStyles>
+    );
 }
 
 export default FeaturedBlogs;
@@ -4008,20 +4009,26 @@ function HeroSection() {
       <div className="container">
         <div className="hero__wrapper">
           {/* LEFT SIDE: Text */}
-          <div className="left">
-            <div className="badge">🚀 ENTERPRISE IT SOLUTIONS</div>
-            <h1 className="hero__heading">
-              Innovative IT Solutions Tailored for SMME Growth
-            </h1>
-            <ParagraphText className="hero__text">
-              Sisizathu Hub is a premier provider of managed security, software
-              development, and digital infrastructure. We empower enterprises
-              with secure, scalable, and future-ready technology.
-            </ParagraphText>
-            <Button to="/spotlight" tag={Link} className="hero__button">
-              Explore Our Latest Work
-            </Button>
-          </div>
+            <div className="left">
+              <div className="badge">
+                <span style={{marginRight: '8px', display: 'flex', alignItems: 'center'}}><span style={{width: '8px', height: '8px', background: '#00E5FF', borderRadius: '50%', boxShadow: '0 0 10px #00E5FF'}}></span></span>
+                NEXT-GEN ENTERPRISE IT
+              </div>
+              <h1 className="hero__heading">
+                Enterprise-Grade IT. Scaled for SMMEs.
+              </h1>
+              <ParagraphText className="hero__text">
+                We architect secure, scalable, and high-performance digital infrastructure. From military-grade cybersecurity to bespoke software ecosystems, we power the next generation of business.
+              </ParagraphText>
+              <div style={{display: 'flex', gap: '15px', flexWrap: 'wrap'}}>
+                <Button to="#contact-section" tag="a" className="hero__button">
+                  Initialize Consultation
+                </Button>
+                <Button to="/activities" tag={Link} variant="outline" className="hero__button">
+                  Explore Capabilities
+                </Button>
+              </div>
+            </div>
 
           {/* RIGHT SIDE: 3D GLASSMORPHIC SVG CAROUSEL */}
           <div className="right">
@@ -4477,6 +4484,141 @@ function PricingServices() {
 }
 
 export default PricingServices;
+```
+## `web\src\components\homePage\TechMarquee.js`
+```
+import React, { useEffect, useState } from 'react';
+import styled, { keyframes } from 'styled-components';
+
+const scroll = keyframes`
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+`;
+
+const MarqueeWrapper = styled.section`
+  width: 100%;
+  padding: 4rem 0;
+  background: rgba(3, 7, 18, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  /* Edge fading masks for that high-end feel */
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 20%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  &::before {
+    left: 0;
+    background: linear-gradient(to right, var(--black-1), transparent);
+  }
+  &::after {
+    right: 0;
+    background: linear-gradient(to left, var(--black-1), transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: fit-content;
+    animation: ${scroll} 60s linear infinite; /* Slower for massive icon sets */
+    gap: 6rem;
+    padding-left: 6rem;
+    align-items: center;
+
+    &:hover {
+      animation-play-state: paused;
+    }
+  }
+
+  .tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    min-width: 60px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      filter: grayscale(100%) brightness(0.8);
+      opacity: 0.4;
+      transition: all 0.4s ease;
+    }
+
+    span {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      transform: scale(1.2);
+      img {
+        filter: grayscale(0%) drop-shadow(0 0 10px var(--primary));
+        opacity: 1;
+      }
+      span {
+        opacity: 1;
+        transform: translateY(0);
+        color: var(--white);
+      }
+    }
+  }
+`;
+
+export default function TechMarquee() {
+  const [icons, setIcons] = useState([]);
+
+  useEffect(() => {
+    try {
+      // Logic mirrored from TechSphere to grab EVERY SVG in the folder
+      const context = require.context('../../images/svgs', false, /\.svg$/);
+      const paths = context.keys().map(key => ({
+        path: context(key),
+        // Extract a clean name (e.g., "./react.svg" -> "react")
+        name: key.split('/').pop().split('.')[0]
+      }));
+      setIcons(paths);
+    } catch (err) {
+      console.error("Marquee Icon Load Error:", err);
+    }
+  }, []);
+
+  if (icons.length === 0) return null;
+
+  // We triple the array to ensure there's no visible "reset" during the infinite scroll
+  const displayIcons = [...icons, ...icons, ...icons];
+
+  return (
+    <MarqueeWrapper>
+      <div className="marquee-track">
+        {displayIcons.map((item, index) => (
+          <div className="tech-card" key={index}>
+            <img src={item.path.default || item.path} alt={item.name} />
+            <span>{item.name}</span>
+          </div>
+        ))}
+      </div>
+    </MarqueeWrapper>
+  );
+}
 ```
 ## `web\src\components\homePage\TopCategories.js`
 ```
@@ -5618,40 +5760,43 @@ import TopCategories from "../components/homePage/TopCategories";
 import ContactSection from "../components/homePage/ContactSection";
 import TechSphere from "../components/TechSphere"; 
 import PricingServices from "../components/homePage/PricingServices";
+import TechMarquee from "../components/homePage/TechMarquee";
 import SectionDivider from "../components/SectionDivider"; 
 import SEO from "../components/seo";
 
 const IndexPage = () => (
   <>
-    <SEO title="Sisizathu Hub Solutions" />
+    <SEO title="Sisizathu Hub Solutions | Enterprise IT" />
     
     <HeroSection />
     
-    <SectionDivider />
+    {/* Infinite Scrolling Tech Stack to build immediate trust */}
+    <TechMarquee />
     
-    <div className="container">
-      <FeaturedBlogs />
-    </div>
-    
-    <SectionDivider />
-    
-    <div className="container">
-      <TopCategories />
+    <div className="container" style={{ marginTop: '8rem' }}>
+      <TechSphere />
     </div>
 
-    <SectionDivider />
+    <div className="container" style={{ marginTop: '5rem' }}>
+      <TopCategories />
+    </div>
 
     <div className="container">
       <PricingServices />
     </div>
 
+    {/* Using just one strategic divider to separate "Sales" from "Content" */}
     <SectionDivider />
+
+    <div className="container">
+      <FeaturedBlogs />
+    </div>
 
     <div className="container">
       <ContactSection />
     </div>
 
-    <SectionDivider />
+     <SectionDivider />
 
     <div className="container">
       <TechSphere />
