@@ -84,8 +84,8 @@ export const TopCategoriesStyles = styled.div`
     .card-icon { background: rgba(0, 174, 239, 0.2); color: var(--primary); }
   }
 
-  .card-depth-1 { filter: brightness(0.7) blur(0.5px); }
-  .card-depth-2 { filter: brightness(0.4) blur(1.5px); }
+  .card-depth-1 { filter: brightness(0.7); }
+  .card-depth-2 { filter: brightness(0.4); }
 
   .card-header {
     display: flex;

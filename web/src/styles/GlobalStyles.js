@@ -35,26 +35,29 @@ const GlobalStyles = createGlobalStyle`
     color: var(--white-1);
     -webkit-font-smoothing: antialiased;
 
-    /* MODERN MESH & GRID BACKGROUND */
     background-color: var(--black-1);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    
     background-image: 
-      /* Ultra-subtle wider grid */
       linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-      /* Modern glowing orbs */
       radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
       radial-gradient(circle at 85% 100%, rgba(0, 229, 255, 0.1) 0%, transparent 40%),
-      /* Base overlay */
       linear-gradient(to bottom, transparent, var(--black-1)),
       url(${bgImage});
       
     background-size: 
-      60px 60px, 60px 60px, /* Sizing for the grid */
-      100% 100%, 100% 100%, /* Sizing for the glows */
+      60px 60px, 60px 60px,
+      100% 100%, 100% 100%,
       100% 100%,            
       cover;                
-      
-    background-attachment: fixed;
     background-position: center center;
     background-repeat: no-repeat;
   }

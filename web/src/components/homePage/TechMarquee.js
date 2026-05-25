@@ -63,8 +63,7 @@ const MarqueeWrapper = styled.section`
       width: 40px;
       height: 40px;
       object-fit: contain;
-      filter: grayscale(100%) brightness(0.7);
-      opacity: 0.5;
+      opacity: 0.3;
       transition: all 0.3s ease;
     }
 
@@ -83,7 +82,6 @@ const MarqueeWrapper = styled.section`
     &:hover {
       transform: scale(1.1);
       img {
-        filter: grayscale(0%) drop-shadow(0 0 8px var(--primary));
         opacity: 1;
       }
       span {

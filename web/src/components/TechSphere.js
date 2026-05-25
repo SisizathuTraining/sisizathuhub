@@ -33,7 +33,6 @@ const IconWrapper = styled.div`
   img {
     width: clamp(24px, 5vw, 36px);
     height: clamp(24px, 5vw, 36px);
-    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.8));
     opacity: 0.9;
   }
 `;
