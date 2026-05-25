@@ -6,22 +6,23 @@ const scroll = keyframes`
   100% { transform: translateX(-50%); }
 `;
 
-const MarqueeContainer = styled.div`
+const MarqueeWrapper = styled.section`
   width: 100%;
+  padding: 4rem 0;
+  background: rgba(3, 7, 18, 0.3);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
   overflow: hidden;
-  padding: 3rem 0;
-  background: linear-gradient(90deg, rgba(3,7,18,1) 0%, rgba(15,23,42,0.6) 50%, rgba(3,7,18,1) 100%);
-  border-top: 1px solid rgba(255,255,255,0.03);
-  border-bottom: 1px solid rgba(255,255,255,0.03);
   position: relative;
   display: flex;
   align-items: center;
 
+  /* Edge fading masks for that high-end feel */
   &::before, &::after {
     content: '';
     position: absolute;
     top: 0;
-    width: 150px;
+    width: 20%;
     height: 100%;
     z-index: 2;
     pointer-events: none;
@@ -35,78 +36,97 @@ const MarqueeContainer = styled.div`
     background: linear-gradient(to left, var(--black-1), transparent);
   }
 
-  .marquee-content {
+  .marquee-track {
     display: flex;
     width: fit-content;
-    animation: ${scroll} 40s linear infinite;
-    gap: 4rem;
-    padding-left: 4rem;
+    animation: ${scroll} 60s linear infinite; /* Slower for massive icon sets */
+    gap: 6rem;
+    padding-left: 6rem;
+    align-items: center;
 
     &:hover {
       animation-play-state: paused;
     }
   }
 
-  .tech-item {
+  .tech-card {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 1rem;
-    opacity: 0.5;
-    transition: opacity 0.3s ease;
-    filter: grayscale(100%);
-
-    &:hover {
-      opacity: 1;
-      filter: grayscale(0%);
-    }
-
+    justify-content: center;
+    gap: 1.5rem;
+    min-width: 60px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
     img {
-      width: 35px;
-      height: 35px;
+      width: 40px;
+      height: 40px;
       object-fit: contain;
+      filter: grayscale(100%) brightness(0.8);
+      opacity: 0.4;
+      transition: all 0.4s ease;
     }
 
     span {
-      font-size: 1.4rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      font-weight: 700;
       color: var(--gray);
-      letter-spacing: 1px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.4s ease;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      transform: scale(1.2);
+      img {
+        filter: grayscale(0%) drop-shadow(0 0 10px var(--primary));
+        opacity: 1;
+      }
+      span {
+        opacity: 1;
+        transform: translateY(0);
+        color: var(--white);
+      }
     }
   }
 `;
 
 export default function TechMarquee() {
-  const [iconPaths, setIconPaths] = useState([]);
+  const [icons, setIcons] = useState([]);
 
   useEffect(() => {
     try {
-      // Import a select few recognizable logos
-      const context = require.context('../../images/svgs', false, /react\.svg|aws\.svg|nodejs\.svg|typescript\.svg|python\.svg|firebase\.svg|docker\.svg|graphql\.svg$/);
+      // Logic mirrored from TechSphere to grab EVERY SVG in the folder
+      const context = require.context('../../images/svgs', false, /\.svg$/);
       const paths = context.keys().map(key => ({
         path: context(key),
-        name: key.replace('./', '').replace('.svg', '').toUpperCase()
+        // Extract a clean name (e.g., "./react.svg" -> "react")
+        name: key.split('/').pop().split('.')[0]
       }));
-      setIconPaths(paths);
+      setIcons(paths);
     } catch (err) {
-      console.error(err);
+      console.error("Marquee Icon Load Error:", err);
     }
   }, []);
 
-  if (iconPaths.length === 0) return null;
+  if (icons.length === 0) return null;
 
-  // Duplicate the array to create the seamless infinite loop
-  const duplicatedIcons = [...iconPaths, ...iconPaths, ...iconPaths];
+  // We triple the array to ensure there's no visible "reset" during the infinite scroll
+  const displayIcons = [...icons, ...icons, ...icons];
 
   return (
-    <MarqueeContainer>
-      <div className="marquee-content">
-        {duplicatedIcons.map((item, index) => (
-          <div className="tech-item" key={index}>
+    <MarqueeWrapper>
+      <div className="marquee-track">
+        {displayIcons.map((item, index) => (
+          <div className="tech-card" key={index}>
             <img src={item.path.default || item.path} alt={item.name} />
             <span>{item.name}</span>
           </div>
         ))}
       </div>
-    </MarqueeContainer>
+    </MarqueeWrapper>
   );
 }
