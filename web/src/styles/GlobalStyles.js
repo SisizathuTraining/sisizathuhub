@@ -9,17 +9,17 @@ const GlobalStyles = createGlobalStyle`
   }
 
   :root {
-    --primary: #00AEEF;
-    --secondary: #007BFF;
-    --darkBlue: #0A1128;
+    --primary: #00E5FF; /* Electric Cyan */
+    --secondary: #6366F1; /* Modern Indigo */
+    --darkBlue: #0F172A; /* Slate 900 */
     --darkPurple: #1A0B2E;
-    --black-1: #060910;
+    --black-1: #030712; /* Ultra-dark background */
     --black-2: #0B1325;
-    --white-1: #E2E8F0;
-    --gray: #8A98B0;
+    --white-1: #F8FAFC;
+    --gray: #94A3B8;
     --grey: var(--gray);
-    --white: white;
-    --black: black;
+    --white: #FFFFFF;
+    --black: #000000;
   }
 
   html {
@@ -29,29 +29,30 @@ const GlobalStyles = createGlobalStyle`
 
   body {
     min-height: 100vh;
-    line-height: 1.5;
+    line-height: 1.6;
     width: 100%;
-    font-family: 'Inter', sans-serif;
-    color: var(--white);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--white-1);
+    -webkit-font-smoothing: antialiased;
 
-    /* 2. THE MULTI-LAYERED BACKGROUND */
-    background-color: #060910;
+    /* MODERN MESH & GRID BACKGROUND */
+    background-color: var(--black-1);
     background-image: 
-      /* Top Layer: The Tech Grid */
-      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      /* Second Layer: Cyan/Blue Radial Glows */
-      radial-gradient(at 0% 0%, rgba(0, 174, 239, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 0%, rgba(0, 123, 255, 0.15) 0px, transparent 50%),
-      /* Third Layer: Dark Gradient Overlay to ensure white text remains readable over the bright bottom of your SVG */
-      linear-gradient(to bottom, rgba(6, 9, 16, 0.6), rgba(6, 9, 16, 0.95)),
+      /* Ultra-subtle wider grid */
+      linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+      /* Modern glowing orbs */
+      radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 85% 100%, rgba(0, 229, 255, 0.1) 0%, transparent 40%),
+      /* Base overlay */
+      linear-gradient(to bottom, transparent, var(--black-1)),
       url(${bgImage});
       
     background-size: 
-      40px 40px, 40px 40px, /* Sizing for the grid */
+      60px 60px, 60px 60px, /* Sizing for the grid */
       100% 100%, 100% 100%, /* Sizing for the glows */
-      100% 100%,            /* Sizing for the dark overlay */
-      cover;                /* 'cover' ensures the SVG stretches and compresses perfectly to the screen */
+      100% 100%,            
+      cover;                
       
     background-attachment: fixed;
     background-position: center center;
@@ -94,13 +95,13 @@ const GlobalStyles = createGlobalStyle`
 
   @keyframes glowPulse {
     0% {
-      box-shadow: 0 0 5px rgba(0, 210, 255, 0.2);
+      box-shadow: 0 0 5px rgba(0, 229, 255, 0.2);
     }
     50% {
-      box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.6);
     }
     100% {
-      box-shadow: 0 0 5px rgba(0, 210, 255, 0.2);
+      box-shadow: 0 0 5px rgba(0, 229, 255, 0.2);
     }
   }
 `;

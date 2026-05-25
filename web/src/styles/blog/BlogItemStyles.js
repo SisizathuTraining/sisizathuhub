@@ -5,27 +5,27 @@ export const BlogItemStyles = styled.div`
   flex-direction: column;
   position: relative;
   
-  /* PREMIUM FROSTED GLASS BASE */
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  padding: 2rem;
-  border-radius: 24px;
+  /* SLEEK MODERN GLASS */
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.5rem;
+  border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-top: 1px solid rgba(0, 174, 239, 0.3); /* Cyan Edge */
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   overflow: hidden;
   z-index: 1;
 
   /* HOVER EFFECTS */
   &:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 174, 239, 0.2);
-    border-color: rgba(0, 174, 239, 0.5);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.15);
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.6);
 
     .img [data-main-image] {
-      transform: scale(1.08);
+      transform: scale(1.05);
     }
   }
 
@@ -33,7 +33,7 @@ export const BlogItemStyles = styled.div`
     height: 220px;
     margin-bottom: 2rem;
     border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     overflow: hidden;
     [data-main-image] {
       transition: 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);

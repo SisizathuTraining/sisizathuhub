@@ -18,24 +18,28 @@ export const HeroSectionStyles = styled.div`
   }
 
   .badge {
-    display: inline-block;
-    background: rgba(0, 174, 239, 0.1);
-    border: 1px solid var(--primary);
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0, 229, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.3);
     color: var(--primary);
-    padding: 5px 12px;
-    border-radius: 4px;
-    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px; /* Pill shape */
+    font-weight: 600;
     font-size: 1.2rem;
-    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
   }
 
   .hero__heading {
-    font-size: 4.5rem;
+    font-size: clamp(3.5rem, 5vw, 5.5rem);
     font-family: "Poppins", sans-serif;
     font-weight: 800;
     line-height: 1.1;
-    margin-bottom: 20px;
-    background: linear-gradient(to right, #ffffff, var(--primary));
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #ffffff 30%, var(--primary) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }

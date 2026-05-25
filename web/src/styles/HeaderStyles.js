@@ -2,14 +2,18 @@ import styled from 'styled-components';
 
 export default styled.header`
   width: 100%;
-  position: absolute;
+  position: fixed; /* Sticky header */
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  overflow: hidden;
-  padding: 1rem 0;
-  transition: background 0.3s ease-in-out;
+  padding: 1.5rem 0;
+  background: rgba(3, 7, 18, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease-in-out;
+  
   .header__container {
     display: flex;
     justify-content: space-between;
@@ -22,18 +26,19 @@ export default styled.header`
       justify-content: center;
       gap: 1rem;
       li {
-        &:hover {
-          a {
-            background: #2c313e;
-          }
-        }
         a {
-          color: var(--white-1);
+          color: var(--gray);
           display: inline-block;
           text-decoration: none;
-          font-size: 1.6rem;
-          padding: 0.5rem 1rem;
-          border-radius: 6px;
+          font-size: 1.5rem;
+          font-weight: 500;
+          padding: 0.6rem 1.2rem;
+          border-radius: 8px;
+          transition: all 0.2s ease;
+        }
+        &:hover a {
+          color: var(--white);
+          background: rgba(255, 255, 255, 0.05);
         }
       }
     }
