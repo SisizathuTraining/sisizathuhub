@@ -12,19 +12,18 @@ const ContactSectionStyles = styled.div`
   .quote-form-container {
     width: 100%;
     max-width: 800px;
-    background: rgba(10, 17, 40, 0.4);
+    background: rgba(15, 23, 42, 0.4);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
     padding: 50px;
-    border-radius: 20px;
+    border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.05);
-    border-top: 1px solid rgba(0, 174, 239, 0.4);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      gap: 24px;
     }
 
     .full-width {
@@ -35,17 +34,22 @@ const ContactSectionStyles = styled.div`
       width: 100%;
       padding: 16px 20px;
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.4);
+      border-radius: 12px;
+      background: rgba(3, 7, 18, 0.4);
       color: var(--white);
       font-size: 1.5rem;
       font-family: "Inter", sans-serif;
       transition: all 0.3s ease;
       outline: none;
+      
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+      
       &:focus {
         border-color: var(--primary);
-        background: rgba(0, 0, 0, 0.6);
-        box-shadow: 0 0 15px rgba(0, 174, 239, 0.2);
+        background: rgba(3, 7, 18, 0.6);
+        box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.15);
       }
     }
 
@@ -61,22 +65,23 @@ const ContactSectionStyles = styled.div`
       justify-content: space-between;
       align-items: center;
       padding: 16px 20px;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(3, 7, 18, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      color: var(--white);
-      transition: 0.3s;
+      border-radius: 12px;
+      color: rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
 
-      /* Constraint for the dropdown chevron SVG */
       svg {
         width: 16px;
         height: 16px;
         min-width: 16px;
+        color: var(--gray);
       }
     }
 
     .select-trigger.active {
       border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.15);
     }
 
     .dropdown-menu {
@@ -84,13 +89,13 @@ const ContactSectionStyles = styled.div`
       top: calc(100% + 8px);
       left: 0;
       width: 100%;
-      background: rgba(10, 17, 40, 0.95);
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(20px);
-      border: 1px solid var(--primary);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       z-index: 100;
       overflow: hidden;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
     }
 
     .dropdown-item {
@@ -98,42 +103,58 @@ const ContactSectionStyles = styled.div`
       color: var(--white-1);
       transition: 0.2s;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      
+      &:last-child {
+        border-bottom: none;
+      }
+      
       &:hover {
-        background: var(--primary);
-        color: var(--black);
-        font-weight: 600;
+        background: rgba(99, 102, 241, 0.2);
+        color: var(--primary);
       }
     }
 
     .submit-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
       color: var(--white);
       padding: 18px;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       font-size: 1.6rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.3s;
-      letter-spacing: 1px;
-      margin-top: 10px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      letter-spacing: 0.5px;
+      margin-top: 15px;
+      box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
 
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 25px rgba(0, 174, 239, 0.4);
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
       }
     }
 
     .success-message {
       text-align: center;
       padding: 40px 0;
-      .success-icon { font-size: 6rem; color: #00AEEF; margin-bottom: 20px; }
+      .success-icon { font-size: 6rem; color: var(--primary); margin-bottom: 20px; }
       h3 { font-size: 2.5rem; margin-bottom: 10px; color: var(--white); }
       p { font-size: 1.6rem; color: var(--gray); margin-bottom: 30px; }
       .reset-btn {
-        background: transparent; color: var(--primary); border: 1px solid var(--primary);
-        padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 1.4rem;
+        background: rgba(255, 255, 255, 0.03); 
+        color: white; 
+        border: 1px solid rgba(0, 229, 255, 0.4);
+        padding: 12px 24px; 
+        border-radius: 12px; 
+        cursor: pointer; 
+        font-size: 1.4rem;
+        transition: all 0.3s;
+        
+        &:hover {
+           background: rgba(0, 229, 255, 0.1);
+           border-color: var(--primary);
+        }
       }
     }
   }
@@ -144,7 +165,7 @@ const ContactSectionStyles = styled.div`
       .form-grid { grid-template-columns: 1fr; }
     }
   }
-`;
+`;  
 
 function ContactSection() {
   const [isOpen, setIsOpen] = useState(false);

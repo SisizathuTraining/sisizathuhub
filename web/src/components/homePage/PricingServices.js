@@ -7,10 +7,10 @@ const PricingStyles = styled.section`
   width: 100%;
   padding: 4rem 2rem;
   margin: 5rem 0;
-  background: rgba(10, 17, 40, 0.4); /* Matches your dark tech theme */
+  background: rgba(15, 23, 42, 0.2);
   border-radius: 40px;
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.05);
 
   /* Abstract Glowing Background Blobs */
@@ -25,24 +25,24 @@ const PricingStyles = styled.section`
     left: -10%;
     width: 450px;
     height: 450px;
-    background: var(--secondary); /* Tech Blue */
-    opacity: 0.5;
+    background: var(--secondary); /* Modern Indigo */
+    opacity: 0.25;
   }
   .blob-2 {
     bottom: -10%;
     right: -10%;
     width: 500px;
     height: 500px;
-    background: var(--primary); /* Cyan */
-    opacity: 0.4;
+    background: var(--primary); /* Electric Cyan */
+    opacity: 0.15;
   }
   .blob-3 {
     top: 40%;
     left: 20%;
     width: 400px;
     height: 400px;
-    background: #491EB8; /* Deep Indigo for depth */
-    opacity: 0.3;
+    background: #491EB8;
+    opacity: 0.2;
   }
 
   .content {
@@ -57,20 +57,20 @@ const PricingStyles = styled.section`
     text-align: center;
   }
   header h2 {
-    font-size: 1.4rem;
-    letter-spacing: 5px;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
     text-transform: uppercase;
     color: var(--primary);
     margin-bottom: 1rem;
-    font-weight: 800;
+    font-weight: 700;
   }
   header h1 {
     font-family: 'Poppins', sans-serif;
-    font-size: 3.8rem;
+    font-size: clamp(3rem, 4vw, 4.2rem);
     line-height: 1.2;
     font-weight: 800;
     margin-bottom: 1.5rem;
-    background: linear-gradient(to right, #ffffff, var(--primary));
+    background: linear-gradient(135deg, #ffffff 40%, var(--primary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -87,23 +87,25 @@ const PricingStyles = styled.section`
     gap: 2.5rem;
   }
 
-  /* Glassmorphic Cards */
+  /* Sleek Glassmorphic Cards */
   .glass-card {
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 24px;
-    padding: 3rem 2rem;
+    padding: 3.5rem 2.5rem;
     display: flex;
     flex-direction: column;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
   }
   .glass-card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(99, 102, 241, 0.15);
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.6);
   }
   .glass-card::before {
     content: '';
@@ -111,10 +113,10 @@ const PricingStyles = styled.section`
     top: 0;
     left: 0;
     right: 0;
-    height: 5px;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    height: 4px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.4s ease;
   }
   .glass-card:hover::before {
     opacity: 1;
@@ -122,72 +124,74 @@ const PricingStyles = styled.section`
 
   .card-badge {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
-    padding: 0.4rem 1rem;
-    border-radius: 20px;
+    top: 1.5rem;
+    right: 1.5rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
     font-size: 1rem;
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    backdrop-filter: blur(10px);
   }
   .card-badge.cyan {
-    background: rgba(0, 174, 239, 0.15);
+    background: rgba(0, 229, 255, 0.08);
     color: var(--primary);
-    border: 1px solid rgba(0, 174, 239, 0.3);
+    border: 1px solid rgba(0, 229, 255, 0.2);
   }
   .card-badge.blue {
-    background: rgba(0, 123, 255, 0.15);
-    color: var(--secondary);
-    border: 1px solid rgba(0, 123, 255, 0.3);
+    background: rgba(99, 102, 241, 0.1);
+    color: #818CF8;
+    border: 1px solid rgba(99, 102, 241, 0.3);
   }
   .card-badge.gold {
-    background: rgba(243, 190, 79, 0.15);
-    color: #F3BE4F;
-    border: 1px solid rgba(243, 190, 79, 0.3);
+    background: rgba(245, 158, 11, 0.1);
+    color: #FCD34D;
+    border: 1px solid rgba(245, 158, 11, 0.3);
   }
 
   .glass-card h3 {
     font-family: 'Poppins', sans-serif;
     font-size: 2.2rem;
     margin-bottom: 0.5rem;
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     font-weight: 700;
   }
   .glass-card .target-audience {
-    font-size: 1.4rem;
-    color: var(--primary);
-    margin-bottom: 1.5rem;
-    font-weight: 600;
+    font-size: 1.3rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+    font-weight: 400;
     min-height: 4rem;
   }
   .glass-card .price {
-    font-size: 3rem;
+    font-size: 3.2rem;
     font-weight: 800;
-    margin-bottom: 2rem;
+    margin-bottom: 2.5rem;
     display: flex;
     align-items: baseline;
     gap: 8px;
     font-family: 'Poppins', sans-serif;
+    color: var(--white);
   }
   .glass-card .price span {
     font-size: 1.4rem;
     color: var(--gray);
-    font-weight: 400;
+    font-weight: 500;
   }
 
   .glass-card ul {
     list-style: none;
-    margin-bottom: 3rem;
+    margin-bottom: 3.5rem;
     flex-grow: 1;
   }
   .glass-card ul li {
-    margin-bottom: 1.2rem;
+    margin-bottom: 1.4rem;
     display: flex;
     align-items: flex-start;
     gap: 12px;
     font-size: 1.4rem;
-    color: var(--white-1);
+    color: rgba(255, 255, 255, 0.7);
     line-height: 1.5;
   }
   .glass-card ul li::before {
@@ -196,70 +200,75 @@ const PricingStyles = styled.section`
     font-weight: 900;
   }
   .glass-card ul li strong {
-    color: white;
+    color: var(--white-1);
+    font-weight: 600;
   }
 
   .btn {
     display: inline-block;
-    padding: 1.2rem 2rem;
+    padding: 1.2rem 2.4rem;
     text-align: center;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 1.4rem;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: none;
   }
   .btn-outline {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.03);
     color: white;
-    border: 2px solid var(--primary);
+    border: 1px solid rgba(0, 229, 255, 0.4);
   }
   .btn-outline:hover {
-    background: rgba(0, 174, 239, 0.1);
+    background: rgba(0, 229, 255, 0.1);
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.15);
   }
   .btn-solid {
-    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(0, 174, 239, 0.4);
+    box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
   }
   .btn-solid:hover {
-    box-shadow: 0 6px 20px rgba(0, 174, 239, 0.6);
-    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    transform: translateY(-2px) scale(1.02);
   }
 
   /* Marketing CTA Banner */
   .marketing-banner {
-    background: linear-gradient(135deg, rgba(10, 17, 40, 0.8), rgba(0, 174, 239, 0.3));
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.6), rgba(99, 102, 241, 0.15));
     border-radius: 24px;
-    padding: 4rem;
+    padding: 5rem 3rem;
     text-align: center;
-    border: 1px solid rgba(0, 174, 239, 0.4);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    backdrop-filter: blur(20px);
   }
   .marketing-banner h2 {
     font-family: 'Poppins', sans-serif;
-    font-size: 3rem;
+    font-size: clamp(2.2rem, 3vw, 3rem);
     font-weight: 800;
     margin-bottom: 1.5rem;
+    color: var(--white);
   }
   .marketing-banner p {
     font-size: 1.6rem;
-    margin-bottom: 2.5rem;
-    color: rgba(255,255,255,0.9);
-    max-width: 800px;
+    margin-bottom: 3rem;
+    color: var(--gray);
+    max-width: 700px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.6;
   }
 
   @media (max-width: 900px) {
     padding: 2rem;
-    header h1 { font-size: 3rem; }
-    header p { font-size: 1.4rem; }
-    .glass-card .price { font-size: 2.5rem; }
-    .marketing-banner h2 { font-size: 2.2rem; }
+    .marketing-banner {
+      padding: 3rem 2rem;
+    }
   }
 `;
 
