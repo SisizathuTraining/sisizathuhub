@@ -21,20 +21,26 @@ function HeroSection() {
       <div className="container">
         <div className="hero__wrapper">
           {/* LEFT SIDE: Text */}
-          <div className="left">
-            <div className="badge">🚀 ENTERPRISE IT SOLUTIONS</div>
-            <h1 className="hero__heading">
-              Innovative IT Solutions Tailored for SMME Growth
-            </h1>
-            <ParagraphText className="hero__text">
-              Sisizathu Hub is a premier provider of managed security, software
-              development, and digital infrastructure. We empower enterprises
-              with secure, scalable, and future-ready technology.
-            </ParagraphText>
-            <Button to="/spotlight" tag={Link} className="hero__button">
-              Explore Our Latest Work
-            </Button>
-          </div>
+            <div className="left">
+              <div className="badge">
+                <span style={{marginRight: '8px', display: 'flex', alignItems: 'center'}}><span style={{width: '8px', height: '8px', background: '#00E5FF', borderRadius: '50%', boxShadow: '0 0 10px #00E5FF'}}></span></span>
+                NEXT-GEN ENTERPRISE IT
+              </div>
+              <h1 className="hero__heading">
+                Enterprise-Grade IT. Scaled for SMMEs.
+              </h1>
+              <ParagraphText className="hero__text">
+                We architect secure, scalable, and high-performance digital infrastructure. From military-grade cybersecurity to bespoke software ecosystems, we power the next generation of business.
+              </ParagraphText>
+              <div style={{display: 'flex', gap: '15px', flexWrap: 'wrap'}}>
+                <Button to="#contact-section" tag="a" className="hero__button">
+                  Initialize Consultation
+                </Button>
+                <Button to="/activities" tag={Link} variant="outline" className="hero__button">
+                  Explore Capabilities
+                </Button>
+              </div>
+            </div>
 
           {/* RIGHT SIDE: 3D GLASSMORPHIC SVG CAROUSEL */}
           <div className="right">

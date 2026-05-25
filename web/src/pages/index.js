@@ -5,40 +5,43 @@ import TopCategories from "../components/homePage/TopCategories";
 import ContactSection from "../components/homePage/ContactSection";
 import TechSphere from "../components/TechSphere"; 
 import PricingServices from "../components/homePage/PricingServices";
+import TechMarquee from "../components/homePage/TechMarquee";
 import SectionDivider from "../components/SectionDivider"; 
 import SEO from "../components/seo";
 
 const IndexPage = () => (
   <>
-    <SEO title="Sisizathu Hub Solutions" />
+    <SEO title="Sisizathu Hub Solutions | Enterprise IT" />
     
     <HeroSection />
     
-    <SectionDivider />
+    {/* Infinite Scrolling Tech Stack to build immediate trust */}
+    <TechMarquee />
     
-    <div className="container">
-      <FeaturedBlogs />
-    </div>
-    
-    <SectionDivider />
-    
-    <div className="container">
-      <TopCategories />
+    <div className="container" style={{ marginTop: '8rem' }}>
+      <TechSphere />
     </div>
 
-    <SectionDivider />
+    <div className="container" style={{ marginTop: '5rem' }}>
+      <TopCategories />
+    </div>
 
     <div className="container">
       <PricingServices />
     </div>
 
+    {/* Using just one strategic divider to separate "Sales" from "Content" */}
     <SectionDivider />
+
+    <div className="container">
+      <FeaturedBlogs />
+    </div>
 
     <div className="container">
       <ContactSection />
     </div>
 
-    <SectionDivider />
+     <SectionDivider />
 
     <div className="container">
       <TechSphere />

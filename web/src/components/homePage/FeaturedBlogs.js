@@ -63,17 +63,17 @@ function FeaturedBlogs() {
     prefix: item._type === "publication" ? "publications" : "spotlight",
   }));
 
-  return (
-    <FeaturedBlogsStyles>
-      <SectionTitle className="centre__text">
-        The Pulse of Digital Evolution
-      </SectionTitle>
-      <ParagraphText className="featuredBlogs__text">
-        Technology never stands still, and neither should your business. Explore the projects, partnerships, and strategic initiatives that are redefining how Sisizathu Hub scales and secures the enterprises of tomorrow.
-      </ParagraphText>
-      <BlogGrid blogs={spotlightBlogs} />
-    </FeaturedBlogsStyles>
-  );
+ return (
+      <FeaturedBlogsStyles>
+        <SectionTitle className="centre__text">
+          Intelligence & Case Studies
+        </SectionTitle>
+        <ParagraphText className="featuredBlogs__text" style={{margin: '0 auto 4rem auto', textAlign: 'center'}}>
+          Explore our latest insights, cybersecurity threat analyses, and software engineering case studies. See how we are actively redefining the digital landscape.
+        </ParagraphText>
+        <BlogGrid blogs={spotlightBlogs} />
+      </FeaturedBlogsStyles>
+    );
 }
 
 export default FeaturedBlogs;
