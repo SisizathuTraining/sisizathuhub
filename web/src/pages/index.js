@@ -23,14 +23,13 @@ const IndexPage = () => (
       <TopCategories />
     </div>
 
-    <div className="container">
-      <HomeCategories />
-    </div>
-
-    {/* The TechSphere now acts as a stunning standalone 3D visual transition */}
     <div className="container" style={{ margin: '6rem auto' }}>
       <TechSphere />
     </div>
+
+    <div className="container">
+      <FeaturedBlogs />
+    </div>    
 
     <div className="container">
       <PricingServices />
@@ -39,7 +38,7 @@ const IndexPage = () => (
     <SectionDivider />
 
     <div className="container">
-      <FeaturedBlogs />
+      <HomeCategories />
     </div>
 
     <div className="container">
