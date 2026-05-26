@@ -3527,7 +3527,8 @@ export default Footer;
 ## `web\src\components\Header.js`
 ```
 import React, { useContext, useEffect, useState } from 'react';
-import { Link } from 'gatsby';
+import { Link, graphql, useStaticQuery } from 'gatsby';
+import axios from 'axios';
 import clsx from 'clsx';
 import { MdClose, MdMenu, MdSearch } from 'react-icons/md';
 import HeaderStyles from '../styles/HeaderStyles';
@@ -3536,25 +3537,81 @@ import ActionButton from './buttons/ActionButton';
 import { menu } from '../constants/menu';
 import { SearchModalContext } from '../contexts/searchModalContext';
 
+// NEW: Moved the GraphQL query from SearchModal to Header
+const searchUrisQuery = graphql`
+  {
+    localSearchBlogs { publicStoreURL publicIndexURL }
+    localSearchCategories { publicStoreURL publicIndexURL }
+    localSearchAuthors { publicStoreURL publicIndexURL }
+    localSearchActivities { publicStoreURL publicIndexURL }
+  }
+`;
+
 function Header() {
   const [isNavOpen, setIsNavOpen] = useState(false);
-  const { openSearchModal } = useContext(SearchModalContext);
+  const { openSearchModal, searchIndexStore, setSearchIndexStore } = useContext(SearchModalContext);
+  const data = useStaticQuery(searchUrisQuery); // Fetch endpoints
 
   useEffect(() => {
-    if (isNavOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'initial';
-    }
+    // FIX: Body overflow bug handled correctly with cleanup function
+    document.body.style.overflow = isNavOpen ? 'hidden' : 'unset';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
   }, [isNavOpen]);
 
+  // NEW: Prefetch Logic
+  const prefetchSearchData = async () => {
+    // Prevent duplicate fetching if already loaded or loading
+    if (searchIndexStore) return;
+
+    // Set temporary loading state
+    setSearchIndexStore({ isLoading: true });
+
+    try {
+      const [
+        { data: blogsIndex }, { data: blogsStore },
+        { data: categoriesIndex }, { data: categoriesStore },
+        { data: authorsIndex }, { data: authorsStore },
+        { data: activitiesIndex }, { data: activitiesStore },
+      ] = await Promise.all([
+        axios.get(data.localSearchBlogs.publicIndexURL),
+        axios.get(data.localSearchBlogs.publicStoreURL),
+        axios.get(data.localSearchCategories.publicIndexURL),
+        axios.get(data.localSearchCategories.publicStoreURL),
+        axios.get(data.localSearchAuthors.publicIndexURL),
+        axios.get(data.localSearchAuthors.publicStoreURL),
+        axios.get(data.localSearchActivities.publicIndexURL),
+        axios.get(data.localSearchActivities.publicStoreURL),
+      ]);
+
+      // Save to context
+      setSearchIndexStore({
+        blogs: { index: blogsIndex, store: blogsStore },
+        categories: { index: categoriesIndex, store: categoriesStore },
+        authors: { index: authorsIndex, store: authorsStore },
+        activities: { index: activitiesIndex, store: activitiesStore },
+      });
+    } catch (error) {
+      console.error("Failed to prefetch search indexes:", error);
+      setSearchIndexStore(null); // Reset on failure so it can try again
+    }
+  };
+
   const handleSearchModalOpen = () => {
+    prefetchSearchData(); // Failsafe: Fetch if they clicked without hovering (e.g. mobile tap)
     openSearchModal();
   };
 
   const handleNavItemClick = () => {
-    if (isNavOpen) {
-      setIsNavOpen(false);
+    if (isNavOpen) setIsNavOpen(false);
+  };
+
+  // FIX: Helper for keyboard accessibility
+  const handleKeydown = (e, action) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      action();
     }
   };
 
@@ -3566,42 +3623,50 @@ function Header() {
             <Logo />
           </div>
           <div className={clsx('nav__wrapper', isNavOpen && 'open')}>
+            
+            {/* MOBILE ICONS */}
             <div className="mobileIcon">
               <div className="searchIcon">
                 <div
                   className="searchIcon__wrapper"
                   onClick={handleSearchModalOpen}
-                  onKeyDown={handleSearchModalOpen}
+                  onMouseEnter={prefetchSearchData} // PREFETCH TRIGGER
+                  onKeyDown={(e) => handleKeydown(e, handleSearchModalOpen)}
                   tabIndex={0}
                   role="button"
+                  aria-label="Open Search"
                 >
                   <MdSearch />
                 </div>
               </div>
               <ActionButton
                 className="mobileMenuBtn"
-                onKeyDown={() => setIsNavOpen(true)}
                 onClick={() => setIsNavOpen(true)}
+                onKeyDown={(e) => handleKeydown(e, () => setIsNavOpen(true))}
+                aria-label="Open Menu"
               >
                 <MdMenu />
               </ActionButton>
             </div>
-            {/* functionality to close menu upon clicking outside nav menu in mobile */}
+
+            {/* MOBILE BACKDROP */}
             {isNavOpen && (
               <div
                 aria-label="Close Menu"
                 role="button"
                 tabIndex={0}
                 className="mobileNavBg"
-                onKeyDown={() => setIsNavOpen(false)}
                 onClick={() => setIsNavOpen(false)}
+                onKeyDown={(e) => handleKeydown(e, () => setIsNavOpen(false))}
               />
             )}
+
             <nav>
               <ActionButton
                 className="mobileMenuCloseBtn"
                 onClick={() => setIsNavOpen(false)}
-                onKeyDown={() => setIsNavOpen(false)}
+                onKeyDown={(e) => handleKeydown(e, () => setIsNavOpen(false))}
+                aria-label="Close Menu"
               >
                 <MdClose />
               </ActionButton>
@@ -3613,13 +3678,17 @@ function Header() {
                     </Link>
                   </li>
                 ))}
+                
+                {/* DESKTOP SEARCH ICON */}
                 <li className="searchIcon">
                   <div
                     className="searchIcon__wrapper"
                     onClick={handleSearchModalOpen}
-                    onKeyDown={handleSearchModalOpen}
+                    onMouseEnter={prefetchSearchData} // PREFETCH TRIGGER
+                    onKeyDown={(e) => handleKeydown(e, handleSearchModalOpen)}
                     tabIndex={0}
                     role="button"
+                    aria-label="Open Search"
                   >
                     <MdSearch />
                   </div>
@@ -3634,7 +3703,6 @@ function Header() {
 }
 
 export default Header;
-
 ```
 ## `web\src\components\homePage\ContactSection.js`
 ```
@@ -4061,6 +4129,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero1.jpg"
                         alt="Cybersecurity"
+                        loading="eager"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -4072,6 +4141,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero2.png"
                         alt="Software Engineering"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -4083,6 +4153,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero3.jpg"
                         alt="digital infrastructure"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -4094,6 +4165,7 @@ function HeroSection() {
                       <StaticImage
                         src="../../images/hero4.jpg"
                         alt="Web Hosting"
+                        loading="lazy"
                         objectFit="fill"
                         imgStyle={{ objectFit: "fill" }}
                         style={{ width: "100%", height: "100%" }}
@@ -4982,8 +5054,6 @@ export default SearchField;
 ```
 ## `web\src\components\search\SearchModal.js`
 ```
-import axios from 'axios';
-import { graphql, useStaticQuery } from 'gatsby';
 import React, { useContext, useEffect, useState } from 'react';
 import { MdClose } from 'react-icons/md';
 
@@ -4993,141 +5063,76 @@ import ActionButton from '../buttons/ActionButton';
 import SearchResult from './SearchResult';
 import SearchField from './SearchField';
 
-const query = graphql`
-  {
-    localSearchBlogs {
-      publicStoreURL
-      publicIndexURL
-    }
-    localSearchCategories {
-      publicStoreURL
-      publicIndexURL
-    }
-    localSearchAuthors {
-      publicStoreURL
-      publicIndexURL
-    }
-    localSearchActivities {
-      publicStoreURL
-      publicIndexURL
-    }
-  }
-`;
-
 function Search() {
-  const { isSearchModalOpen } = useContext(SearchModalContext); // extracting state from context
+  const { isSearchModalOpen, closeSearchModal, searchIndexStore } = useContext(SearchModalContext);
   const [searchQuery, setSearchQuery] = useState('');
-  const { closeSearchModal } = useContext(SearchModalContext);
-  const [blogsIndexStore, setBlogsIndexStore] = useState(null);
-  const [categoriesIndexStore, setCategoriesIndexStore] = useState(null);
-  const [authorsIndexStore, setAuthorsIndexStore] = useState(null);
-  const [activitiesIndexStore, setActivitiesIndexStore] = useState(null);
-  const data = useStaticQuery(query);
 
   useEffect(() => {
     if (isSearchModalOpen) {
-      /* hiding scrollview when searching, & clearing previous search queries */
       document.body.style.overflow = 'hidden';
       setSearchQuery('');
     } else {
-      document.body.style.overflow = 'initial';
+      document.body.style.overflow = 'unset';
     }
-  }, [
-    isSearchModalOpen,
-  ]); /* whenever searchmodalopen changes, the functionality here is run */
 
-  const {
-    publicStoreURL: blogsPublicStoreURL,
-    publicIndexURL: blogsPublicIndexURL,
-  } = data.localSearchBlogs;
-  const {
-    publicStoreURL: categoriesPublicStoreURL,
-    publicIndexURL: categoriesPublicIndexURL,
-  } = data.localSearchCategories;
-  const {
-    publicStoreURL: authorsPublicStoreURL,
-    publicIndexURL: authorsPublicIndexURL,
-  } = data.localSearchAuthors;
-  const {
-    publicStoreURL: activitiesPublicStoreURL,
-    publicIndexURL: activitiesPublicIndexURL,
-  } = data.localSearchActivities;
-
-  const handleOnFocus = async () => {
-    if (blogsIndexStore && categoriesIndexStore && authorsIndexStore) return;
-    const [
-      /* destructuring here is giving an alias for the data returned ny Promise.all, and the order matters because they correspond */
-      { data: blogsIndex },
-      { data: blogsStore },
-      { data: categoriesIndex },
-      { data: categoriesStore },
-      { data: authorsIndex },
-      { data: authorsStore },
-      { data: activitiesIndex },
-      { data: activitiesStore },
-    ] = await Promise.all([
-      axios.get(`${blogsPublicIndexURL}`),
-      axios.get(`${blogsPublicStoreURL}`),
-      axios.get(`${categoriesPublicIndexURL}`),
-      axios.get(`${categoriesPublicStoreURL}`),
-      axios.get(`${authorsPublicIndexURL}`),
-      axios.get(`${authorsPublicStoreURL}`),
-      axios.get(`${activitiesPublicIndexURL}`),
-      axios.get(`${activitiesPublicStoreURL}`),
-    ]);
-    /* setting state using data destructured after being received from the Promise */
-    setBlogsIndexStore({
-      index: blogsIndex,
-      store: blogsStore,
-    });
-    setCategoriesIndexStore({
-      index: categoriesIndex,
-      store: categoriesStore,
-    });
-    setAuthorsIndexStore({
-      index: authorsIndex,
-      store: authorsStore,
-    });
-    setActivitiesIndexStore({
-      index: activitiesIndex,
-      store: activitiesStore,
-    });
-  };
+    // FIX: Failsafe cleanup for body overflow
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isSearchModalOpen]);
 
   if (!isSearchModalOpen) return null;
+
+  // Check if data is fully downloaded
+  const isLoaded = searchIndexStore && !searchIndexStore.isLoading;
+
   return (
     <SearchModalStyles>
       <div className="modal__container">
-        <ActionButton className="close" onClick={() => closeSearchModal()}>
+        
+        {/* FIX: Keyboard accessibility for close button */}
+        <ActionButton 
+          className="close" 
+          onClick={closeSearchModal}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') closeSearchModal();
+          }}
+          aria-label="Close Search"
+        >
           <MdClose />
         </ActionButton>
+
+        {/* Removed onFocus prop as we no longer fetch on focus */}
         <SearchField
           value={searchQuery}
           setValue={setSearchQuery}
-          onFocus={handleOnFocus}
         />
-        {searchQuery &&
-          blogsIndexStore &&
-          categoriesIndexStore &&
-          authorsIndexStore &&
-          activitiesIndexStore && (
-            <div className="search__result">
-              <SearchResult
-                searchQuery={searchQuery}
-                blogsIndexStore={blogsIndexStore}
-                categoriesIndexStore={categoriesIndexStore}
-                authorsIndexStore={authorsIndexStore}
-                activitiesIndexStore={activitiesIndexStore}
-              />
-            </div>
-          )}
+
+        {searchQuery && isLoaded && (
+          <div className="search__result">
+            <SearchResult
+              searchQuery={searchQuery}
+              blogsIndexStore={searchIndexStore.blogs}
+              categoriesIndexStore={searchIndexStore.categories}
+              authorsIndexStore={searchIndexStore.authors}
+              activitiesIndexStore={searchIndexStore.activities}
+            />
+          </div>
+        )}
+
+        {/* Optional: Add a small loading indicator if they type fast before download finishes */}
+        {searchQuery && !isLoaded && (
+           <div className="search__result">
+              <p style={{color: 'var(--gray)', fontSize: '1.4rem'}}>Loading search indexes...</p>
+           </div>
+        )}
+
       </div>
     </SearchModalStyles>
   );
 }
 
 export default Search;
-
 ```
 ## `web\src\components\search\SearchResult.js`
 ```
@@ -5615,6 +5620,8 @@ const SearchModalContext = createContext();
 
 const SearchModalContextProvider = ({ children }) => {
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  const [searchIndexStore, setSearchIndexStore] = useState(null); // NEW: Holds the fetched index data
+
   const initialValue = useMemo(
     () => ({
       isSearchModalOpen,
@@ -5624,8 +5631,10 @@ const SearchModalContextProvider = ({ children }) => {
       closeSearchModal: () => {
         setIsSearchModalOpen(false);
       },
+      searchIndexStore, // Expose state
+      setSearchIndexStore, // Expose setter
     }),
-    [isSearchModalOpen]
+    [isSearchModalOpen, searchIndexStore]
   );
 
   return (
@@ -5636,7 +5645,6 @@ const SearchModalContextProvider = ({ children }) => {
 };
 
 export { SearchModalContext, SearchModalContextProvider };
-
 ```
 ## `web\src\pages\404.js`
 ```

@@ -36,7 +36,8 @@ function SingleActivity({ data }) {
             {/* This displays the Short Description in the header area */}
             <MyPortableText value={activity._rawDescription} />
             
-            {activity.coverImage && (
+            {/* SAFE GUARD ADDED HERE */}
+            {activity?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={activity.coverImage.asset.gatsbyImageData}
                 alt={activity.coverImage.alt || activity.title}
