@@ -24,10 +24,6 @@ function HomeCategories() {
 
   return (
     <div style={{ padding: '6rem 0' }}>
-      <SectionTitle className="centre__text">Our Intervention Departments</SectionTitle>
-      <ParagraphText className="centre__text" style={{ maxWidth: '600px', margin: '0 auto 4rem auto' }}>
-        Explore our overarching departments, meticulously designed to secure, automate, and scale your enterprise.
-      </ParagraphText>
       <CategoryGrid categories={data.allSanityCategory.nodes} />
     </div>
   );
