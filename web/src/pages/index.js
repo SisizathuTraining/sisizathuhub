@@ -7,6 +7,7 @@ import TechSphere from "../components/TechSphere";
 import PricingServices from "../components/homePage/PricingServices";
 import TechMarquee from "../components/homePage/TechMarquee";
 import SectionDivider from "../components/SectionDivider"; 
+import HomeCategories from "../components/homePage/HomeCategories";
 import SEO from "../components/seo";
 
 const IndexPage = () => (
@@ -20,6 +21,10 @@ const IndexPage = () => (
     
     <div className="container" style={{ marginTop: '5rem' }}>
       <TopCategories />
+    </div>
+
+    <div className="container">
+      <HomeCategories />
     </div>
 
     {/* The TechSphere now acts as a stunning standalone 3D visual transition */}

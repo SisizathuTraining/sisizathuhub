@@ -2,10 +2,10 @@ import { graphql } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import MyPortableText from "../components/MyPortableText";
-import PageHeader from "../components/PageHeader";
 import PageSpace from "../components/PageSpace";
 import SEO from "../components/seo";
 import { SingleCategoryStyles } from "../styles/category/SingleCategoryStyles";
+import { Title } from "../components/typography/Title"; // Import Title
 
 export const query = graphql`
   query SingleActivity($id: String!) {
@@ -32,22 +32,25 @@ function SingleActivity({ data }) {
         <div className="container">
           <SEO title={`Sisizathu Hub - ${activity.title}`} /> 
           
-          <PageHeader title={activity.title} className="pageHeader">
-            {/* This displays the Short Description in the header area */}
-            <MyPortableText value={activity._rawDescription} />
+          {/* MODERN FLEXBOX HEADER */}
+          <div className="custom-page-header">
+            <div className="header-content">
+              <Title style={{marginBottom: "2rem"}}>{activity.title}</Title>
+              <MyPortableText value={activity._rawDescription} />
+            </div>
             
-            {/* SAFE GUARD ADDED HERE */}
             {activity?.coverImage?.asset?.gatsbyImageData && (
-              <GatsbyImage
-                image={activity.coverImage.asset.gatsbyImageData}
-                alt={activity.coverImage.alt || activity.title}
-                className="coverImage"
-              />
+              <div className="header-image-container">
+                <GatsbyImage
+                  image={activity.coverImage.asset.gatsbyImageData}
+                  alt={activity.coverImage.alt || activity.title}
+                  className="modern-pulse-image"
+                />
+              </div>
             )}
-          </PageHeader>
+          </div>
 
-          {/* 2. to display the Full Service Details (Body) */}
-          <hr style={{ margin: '2rem 0', opacity: '0.1' }} />
+          <hr style={{ margin: '4rem 0', opacity: '0.1' }} />
           <div className="body-content">
              <MyPortableText value={activity._rawBody} />
           </div>
