@@ -49,7 +49,8 @@ function SingleBlog({ data }) {
       <PageSpace top={80} bottom={100}>
         <div className="container">
           <div className="blog-header">
-            {blog.coverImage && (
+            {/* Change {blog.coverImage && ...} to this: */}
+            {blog?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={blog.coverImage.asset.gatsbyImageData}
                 alt={blog.coverImage.alt || blog.title}

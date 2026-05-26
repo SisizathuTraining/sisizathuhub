@@ -37,22 +37,27 @@ function SinglePublication({ data }) {
         <div className="container">
           <SEO title={`Sisizathu Hub - ${publication.title}`} />
           <PageHeader title={publication.title} className="pageHeader">
-            
             {publication.targetAudience && (
-              <p style={{ color: "var(--primary)", marginBottom: "1.5rem", fontSize: "1.6rem" }}>
+              <p
+                style={{
+                  color: "var(--primary)",
+                  marginBottom: "1.5rem",
+                  fontSize: "1.6rem",
+                }}
+              >
                 <strong>Target Audience:</strong> {publication.targetAudience}
               </p>
             )}
-            
+
             <MyPortableText value={publication._rawDescription} />
-            
+
             {/*DOWNLOAD BUTTON */}
             {publication.documentUpload && (
               <div style={{ marginTop: "2rem" }}>
-                <Button 
-                  tag="a" 
-                  href={publication.documentUpload.asset.url} 
-                  target="_blank" 
+                <Button
+                  tag="a"
+                  href={publication.documentUpload.asset.url}
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   Download / View Document
@@ -60,14 +65,13 @@ function SinglePublication({ data }) {
               </div>
             )}
 
-            {publication.coverImage && (
+            {publication?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={publication.coverImage.asset.gatsbyImageData}
                 alt={publication.coverImage.alt || publication.title}
                 className="coverImage"
               />
             )}
-
           </PageHeader>
         </div>
       </SingleCategoryStyles>

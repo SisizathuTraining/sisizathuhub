@@ -54,8 +54,7 @@ function SingleAuthor({ data }) {
       <div className="container">
         <SingleAuthorStyles>
           <div className="author-header">
-            {/* Add this conditional check */}
-            {author.profileImage && (
+            {author?.profileImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={author.profileImage.asset.gatsbyImageData}
                 alt={author.profileImage.alt || author.name}

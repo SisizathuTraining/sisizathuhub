@@ -57,8 +57,7 @@ function SingleCategory({ data }) {
           <SEO title={`Sisizathu Hub-${category.title}`} />
           <PageHeader title={category.title} className="pageHeader">
             <MyPortableText value={category._rawDescription} />
-            {/* Add the check here */}
-            {category.coverImage && (
+            {category?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={category.coverImage.asset.gatsbyImageData}
                 alt={category.coverImage.alt || category.title}
