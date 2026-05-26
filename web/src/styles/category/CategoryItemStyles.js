@@ -1,6 +1,25 @@
 import styled from 'styled-components';
 
 export const CategoryItemStyles = styled.div`
+  .activity-image-container {
+    width: 100%;
+    height: 220px; /* Forces uniform height */
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .activity-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important; /* Fills the frame uniformly, crops cleanly */
+    transition: transform 0.4s ease;
+  }
+
+  &:hover .activity-image {
+    transform: scale(1.05); /* Slight zoom on hover */
+  }
+
   /* PREMIUM FROSTED GLASS CARDS */
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(20px);

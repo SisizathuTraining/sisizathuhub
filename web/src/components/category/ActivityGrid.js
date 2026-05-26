@@ -11,6 +11,7 @@ function ActivityGrid({ activities }) {
           title={item.title}
           description={item._rawDescription}
           slug={item.slug}
+          image={item.coverImage}
         />
       ))}
     </CategoryGridStyles>

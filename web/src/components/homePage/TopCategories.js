@@ -42,6 +42,10 @@ function TopCategories() {
             title
             slug { current }
             _rawDescription
+            coverImage {
+              alt
+              asset { gatsbyImageData }
+            }
           }
         }
       }

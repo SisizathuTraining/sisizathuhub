@@ -36,7 +36,7 @@ function HeroSection() {
                 <Button to="#contact-section" tag="a" className="hero__button">
                   Initialize Consultation
                 </Button>
-                <Button to="/activities" tag={Link} variant="outline" className="hero__button">
+                <Button to="/services" tag={Link} variant="outline" className="hero__button">
                   Explore Capabilities
                 </Button>
               </div>

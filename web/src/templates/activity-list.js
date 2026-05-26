@@ -36,14 +36,14 @@ function Activity({ data, pageContext }) {
         <div className="container">
           <PageHeader
             title="Core Services & R&D"
-            description="Driving innovation, building solutions, and creating impact for Zimbabwe. Our evidence-based intelligence translates national digital strategies from policy into prosperity."
+            description="Sisizathu Hub specializes in architecting highly scalable, bespoke digital ecosystems that map perfectly to our clients' unique operational DNA."
           />
           <ActivityGrid activities={activities} />
           {numberOfPages > 1 && (
             <Pagination
               currentPage={currentPage}
               numberOfPages={numberOfPages}
-              baseURL="/activities"
+              baseURL="/services"
             />
           )}
         </div>

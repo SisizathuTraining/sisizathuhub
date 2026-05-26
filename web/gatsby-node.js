@@ -100,7 +100,7 @@ exports.createPages = async ({ graphql, actions }) => {
   //  creating single activity pages
   activities.forEach((activity) => {
     createPage({
-      path: `/activities/${activity.slug.current}`,
+      path: `/services/${activity.slug.current}`,
       component: singleActivityTemplate,
       context: { id: activity.id },
     });
@@ -164,7 +164,7 @@ exports.createPages = async ({ graphql, actions }) => {
   const totalActivityListPages = Math.ceil(activities.length / 7);
   Array.from({ length: totalActivityListPages }).forEach((_, index) => {
     createPage({
-      path: index === 0 ? `/activities` : `/activities/${index + 1}`,
+      path: index === 0 ? `/services` : `/services/${index + 1}`,
       component: activityListTemplate,
       context: {
         limit: 7,
