@@ -1,11 +1,11 @@
 # Project Overview
 
 ## Project Summary
-- Total Files (tracked): 119
+- Total Files (tracked): 120
 
 ### Language Breakdown
-- JavaScript: 105 files (88.2%)
-- JSON: 12 files (10.1%)
+- JavaScript: 106 files (88.3%)
+- JSON: 12 files (10.0%)
 - Markdown: 2 files (1.7%)
 
 ## Project Structure
@@ -74,6 +74,7 @@
 │   │   │   │   ├── 🟨 ContactSection.js
 │   │   │   │   ├── 🟨 FeaturedBlogs.js
 │   │   │   │   ├── 🟨 HeroSection.js
+│   │   │   │   ├── 🟨 HomeCategories.js
 │   │   │   │   ├── 🟨 PricingServices.js
 │   │   │   │   ├── 🟨 TechMarquee.js
 │   │   │   │   └── 🟨 TopCategories.js
@@ -224,7 +225,7 @@
 │   │   │   ├── 📄 hero3.jpg
 │   │   │   ├── 📄 hero4.jpg
 │   │   │   ├── 📄 sisizathuhub.jpg
-│   │   │   └── 📄 sisizathulogo.png
+│   │   │   └── 📄 sisizathuhub.jpg
 │   │   ├── 📑 pages
 │   │   │   ├── 🟨 404.js
 │   │   │   └── 🟨 index.js
@@ -2459,7 +2460,7 @@ exports.createPages = async ({ graphql, actions }) => {
   //  creating single activity pages
   activities.forEach((activity) => {
     createPage({
-      path: `/activities/${activity.slug.current}`,
+      path: `/services/${activity.slug.current}`,
       component: singleActivityTemplate,
       context: { id: activity.id },
     });
@@ -2523,7 +2524,7 @@ exports.createPages = async ({ graphql, actions }) => {
   const totalActivityListPages = Math.ceil(activities.length / 7);
   Array.from({ length: totalActivityListPages }).forEach((_, index) => {
     createPage({
-      path: index === 0 ? `/activities` : `/activities/${index + 1}`,
+      path: index === 0 ? `/services` : `/services/${index + 1}`,
       component: activityListTemplate,
       context: {
         limit: 7,
@@ -3193,6 +3194,7 @@ function ActivityGrid({ activities }) {
           title={item.title}
           description={item._rawDescription}
           slug={item.slug}
+          image={item.coverImage}
         />
       ))}
     </CategoryGridStyles>
@@ -3200,25 +3202,34 @@ function ActivityGrid({ activities }) {
 }
 
 export default ActivityGrid;
-
 ```
 ## `web\src\components\category\ActivityItem.js`
 ```
 import React from 'react';
+import { GatsbyImage } from 'gatsby-plugin-image';
 import Button from '../buttons/Button';
 import { buttonTypes } from '../../constants/buttonTypes';
 import { CategoryItemStyles } from '../../styles/category/CategoryItemStyles';
 import { Title } from '../typography/Title';
 import ConstrainedPortableText from '../ConstrainedPortableText';
 
-function ActivityItem({ title, description, slug }) {
+function ActivityItem({ title, description, slug, image }) {
   return (
     <CategoryItemStyles>
+      {image?.asset?.gatsbyImageData && (
+        <div className="activity-image-container">
+          <GatsbyImage
+            image={image.asset.gatsbyImageData}
+            alt={image.alt || title}
+            className="activity-image"
+          />
+        </div>
+      )}
       <Title className="title">{title}</Title>
       <div className="text">
         <ConstrainedPortableText value={description} />
       </div>
-      <Button to={`/activities/${slug.current}`} variant={buttonTypes.outline}>
+      <Button to={`/services/${slug.current}`} variant={buttonTypes.outline}>
         More
       </Button>
     </CategoryItemStyles>
@@ -3226,7 +3237,6 @@ function ActivityItem({ title, description, slug }) {
 }
 
 export default ActivityItem;
-
 ```
 ## `web\src\components\category\CategoryGrid.js`
 ```
@@ -4092,7 +4102,7 @@ function HeroSection() {
                 <Button to="#contact-section" tag="a" className="hero__button">
                   Initialize Consultation
                 </Button>
-                <Button to="/activities" tag={Link} variant="outline" className="hero__button">
+                <Button to="/services" tag={Link} variant="outline" className="hero__button">
                   Explore Capabilities
                 </Button>
               </div>
@@ -4199,6 +4209,41 @@ function HeroSection() {
 }
 
 export default HeroSection;
+```
+## `web\src\components\homePage\HomeCategories.js`
+```
+import React from 'react';
+import { graphql, useStaticQuery } from 'gatsby';
+import CategoryGrid from '../category/CategoryGrid';
+import { SectionTitle } from '../typography/Title';
+import ParagraphText from '../typography/ParagraphText';
+
+function HomeCategories() {
+  const data = useStaticQuery(graphql`
+    {
+      allSanityCategory(sort: { fields: _createdAt, order: DESC }, limit: 6) {
+        nodes {
+          id
+          title
+          slug { current }
+          _rawDescription
+          coverImage {
+            alt
+            asset { gatsbyImageData }
+          }
+        }
+      }
+    }
+  `);
+
+  return (
+    <div style={{ padding: '6rem 0' }}>
+      <CategoryGrid categories={data.allSanityCategory.nodes} />
+    </div>
+  );
+}
+
+export default HomeCategories;
 ```
 ## `web\src\components\homePage\PricingServices.js`
 ```
@@ -4738,6 +4783,10 @@ function TopCategories() {
             title
             slug { current }
             _rawDescription
+            coverImage {
+              alt
+              asset { gatsbyImageData }
+            }
           }
         }
       }
@@ -4880,7 +4929,7 @@ function Logo() {
   const height = 50;
   return (
     <LogoStyles to="/">
-      <StaticImage src="../images/sisizathulogo.png" width={width} height={height} />
+      <StaticImage src="../images/sisizathuhub.jpg" width={width} height={height} />
     </LogoStyles>
   );
 }
@@ -5296,7 +5345,7 @@ function ActivitySearchResultItem({ activity }) {
   const { closeSearchModal } = useContext(SearchModalContext);
   return (
     <SearchResultItemStyles
-      to={`/activities/${activity.slug.current}`}
+      to={`/services/${activity.slug.current}`}
       onClick={() => closeSearchModal()}
     >
       <Title className="title">{activity.title}</Title>
@@ -5350,7 +5399,7 @@ export default function SectionDivider() {
 import { graphql, useStaticQuery } from 'gatsby';
 import { Helmet } from 'react-helmet';
 import React from 'react';
-import favicon from '../images/sisizathulogo.png'; // <-- Import your logo
+import favicon from '../images/sisizathuhub.jpg'; // <-- Import your logo
 
 const SEO = ({ title, description }) => {
   const { site } = useStaticQuery(graphql`
@@ -5558,7 +5607,7 @@ export const buttonTypes = {
 export const menu = [
   { title: 'Home', path: '/' },
   { title: 'Insights & News', path: '/spotlight' },
-  { title: 'Core Services', path: '/activities' },
+  { title: 'Core Services', path: '/services' },
   { title: 'Publications', path: '/publications' },
   { title: 'About Us', path: '/team' },
 ];
@@ -5689,6 +5738,7 @@ import TechSphere from "../components/TechSphere";
 import PricingServices from "../components/homePage/PricingServices";
 import TechMarquee from "../components/homePage/TechMarquee";
 import SectionDivider from "../components/SectionDivider"; 
+import HomeCategories from "../components/homePage/HomeCategories";
 import SEO from "../components/seo";
 
 const IndexPage = () => (
@@ -5704,10 +5754,13 @@ const IndexPage = () => (
       <TopCategories />
     </div>
 
-    {/* The TechSphere now acts as a stunning standalone 3D visual transition */}
     <div className="container" style={{ margin: '6rem auto' }}>
       <TechSphere />
     </div>
+
+    <div className="container">
+      <FeaturedBlogs />
+    </div>    
 
     <div className="container">
       <PricingServices />
@@ -5716,7 +5769,7 @@ const IndexPage = () => (
     <SectionDivider />
 
     <div className="container">
-      <FeaturedBlogs />
+      <HomeCategories />
     </div>
 
     <div className="container">
@@ -6069,6 +6122,25 @@ export const ValueGridStyles = styled.div`
 import styled from 'styled-components';
 
 export const CategoryItemStyles = styled.div`
+  .activity-image-container {
+    width: 100%;
+    height: 220px; /* Forces uniform height */
+    margin-bottom: 2rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .activity-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover !important; /* Fills the frame uniformly, crops cleanly */
+    transition: transform 0.4s ease;
+  }
+
+  &:hover .activity-image {
+    transform: scale(1.05); /* Slight zoom on hover */
+  }
+
   /* PREMIUM FROSTED GLASS CARDS */
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(20px);
@@ -6130,49 +6202,173 @@ export const CategoryItemStyles = styled.div`
 ```
 ## `web\src\styles\category\SingleCategoryStyles.js`
 ```
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+/* Reusable Animations */
+const pulseGlow = keyframes`
+  0% { box-shadow: 0 0 15px rgba(0, 229, 255, 0.2); transform: scale(1); }
+  100% { box-shadow: 0 0 40px rgba(0, 229, 255, 0.6); transform: scale(1.02); }
+`;
+
+const floatImage = keyframes`
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+`;
 
 export const SingleCategoryStyles = styled.div`
-  .pageHeader {
-    position: relative;
+  
+  /* ========================================================
+     1. STYLES FOR SINGLE-ACTIVITY.JS (SERVICES)
+     ======================================================== */
+  .custom-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6rem;
     padding: 2rem 0;
-    z-index: 1;
-    &:after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, #0d121f, #0d121fe0 30%, #4a46eb14);
-      z-index: -1;
+
+    .header-content {
+      flex: 1;
+      padding-right: 2rem;
     }
-    .coverImage {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
+
+    .header-image-container {
+      flex: 1;
+      max-width: 45%;
+      border-radius: 24px;
+      overflow: hidden;
+      animation: ${pulseGlow} 3s infinite alternate;
+      border: 1px solid rgba(0, 229, 255, 0.3);
     }
-    .custom-image {
-      max-width: 200px;
-      max-height: 200px;
+
+    .modern-pulse-image {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
     }
   }
-  @media only screen and (max-width: 768px) {
-    .pageHeader {
-      padding: 0;
-      &:after {
-        display: none;
-      }
+
+  .body-content::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+
+  /* ========================================================
+     2. NEW INNOVATIVE STYLES FOR SINGLE-CATEGORY.JS
+     ======================================================== */
+  .category-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    
+    /* Sleek Glassmorphic Container */
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 6rem 5rem;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Neon Top Accent Line */
+  .category-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+  }
+
+  .category-title {
+    font-size: clamp(3.2rem, 4vw, 4.5rem);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 2.5rem;
+    background: linear-gradient(135deg, #ffffff 40%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .category-description {
+    font-size: 1.6rem;
+    color: var(--gray);
+    line-height: 1.8;
+    
+    p { margin-bottom: 1.5rem; }
+  }
+
+  .category-hero__image-wrapper {
+    border-radius: 20px;
+    overflow: hidden;
+    animation: ${floatImage} 6s ease-in-out infinite; /* Smooth hovering effect */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    aspect-ratio: 4/3;
+  }
+
+  /* Inner subtle glow over the image */
+  .category-hero__image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    box-shadow: inset 0 0 30px rgba(0, 229, 255, 0.2);
+    pointer-events: none;
+  }
+
+  .category-cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* --- POSTS SECTION --- */
+  .posts-section-title {
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .no-posts-msg {
+    text-align: center;
+    font-size: 1.6rem;
+    color: var(--gray);
+    margin-top: 3rem;
+    font-style: italic;
+  }
+
+  /* ========================================================
+     RESPONSIVE QUERIES
+     ======================================================== */
+  @media only screen and (max-width: 900px) {
+    .category-hero {
+      grid-template-columns: 1fr;
+      padding: 4rem 3rem;
+      gap: 4rem;
     }
-    .coverImage {
-      display: none;
+    .custom-page-header {
+      flex-direction: column-reverse;
+      gap: 3rem;
+      .header-content { padding-right: 0; }
+      .header-image-container { max-width: 100%; }
+    }
+  }
+
+  @media only screen and (max-width: 600px) {
+    .category-hero {
+      padding: 3rem 2rem;
     }
   }
 `;
-
 ```
 ## `web\src\styles\CustomImageStyles.js`
 ```
@@ -6180,13 +6376,24 @@ import styled from 'styled-components';
 
 export const CustomImageStyles = styled.div`
   .custom-image {
-    max-width: 180px;
-    max-height: 180px;
-    border-radius: 10px;
-    margin: 15px;
+    float: left; /* Forces text to wrap around the right side */
+    width: 40%; 
+    max-width: 400px;
+    margin: 0.5rem 3rem 1.5rem 0; /* Margin on right/bottom to push text away */
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    shape-outside: margin-box; /* Allows text to contour nicely */
+  }
+
+  @media (max-width: 768px) {
+    .custom-image {
+      float: none;
+      width: 100%;
+      max-width: 100%;
+      margin: 1rem 0 2rem 0;
+    }
   }
 `;
-
 ```
 ## `web\src\styles\FooterStyles.js`
 ```
@@ -7101,14 +7308,14 @@ function Activity({ data, pageContext }) {
         <div className="container">
           <PageHeader
             title="Core Services & R&D"
-            description="Driving innovation, building solutions, and creating impact for Zimbabwe. Our evidence-based intelligence translates national digital strategies from policy into prosperity."
+            description="Sisizathu Hub specializes in architecting highly scalable, bespoke digital ecosystems that map perfectly to our clients' unique operational DNA."
           />
           <ActivityGrid activities={activities} />
           {numberOfPages > 1 && (
             <Pagination
               currentPage={currentPage}
               numberOfPages={numberOfPages}
-              baseURL="/activities"
+              baseURL="/services"
             />
           )}
         </div>
@@ -7361,10 +7568,10 @@ import { graphql } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import MyPortableText from "../components/MyPortableText";
-import PageHeader from "../components/PageHeader";
 import PageSpace from "../components/PageSpace";
 import SEO from "../components/seo";
 import { SingleCategoryStyles } from "../styles/category/SingleCategoryStyles";
+import { Title } from "../components/typography/Title"; // Import Title
 
 export const query = graphql`
   query SingleActivity($id: String!) {
@@ -7391,21 +7598,25 @@ function SingleActivity({ data }) {
         <div className="container">
           <SEO title={`Sisizathu Hub - ${activity.title}`} /> 
           
-          <PageHeader title={activity.title} className="pageHeader">
-            {/* This displays the Short Description in the header area */}
-            <MyPortableText value={activity._rawDescription} />
+          {/* MODERN FLEXBOX HEADER */}
+          <div className="custom-page-header">
+            <div className="header-content">
+              <Title style={{marginBottom: "2rem"}}>{activity.title}</Title>
+              <MyPortableText value={activity._rawDescription} />
+            </div>
             
-            {activity.coverImage && (
-              <GatsbyImage
-                image={activity.coverImage.asset.gatsbyImageData}
-                alt={activity.coverImage.alt || activity.title}
-                className="coverImage"
-              />
+            {activity?.coverImage?.asset?.gatsbyImageData && (
+              <div className="header-image-container">
+                <GatsbyImage
+                  image={activity.coverImage.asset.gatsbyImageData}
+                  alt={activity.coverImage.alt || activity.title}
+                  className="modern-pulse-image"
+                />
+              </div>
             )}
-          </PageHeader>
+          </div>
 
-          {/* 2. to display the Full Service Details (Body) */}
-          <hr style={{ margin: '2rem 0', opacity: '0.1' }} />
+          <hr style={{ margin: '4rem 0', opacity: '0.1' }} />
           <div className="body-content">
              <MyPortableText value={activity._rawBody} />
           </div>
@@ -7475,8 +7686,7 @@ function SingleAuthor({ data }) {
       <div className="container">
         <SingleAuthorStyles>
           <div className="author-header">
-            {/* Add this conditional check */}
-            {author.profileImage && (
+            {author?.profileImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={author.profileImage.asset.gatsbyImageData}
                 alt={author.profileImage.alt || author.name}
@@ -7552,7 +7762,8 @@ function SingleBlog({ data }) {
       <PageSpace top={80} bottom={100}>
         <div className="container">
           <div className="blog-header">
-            {blog.coverImage && (
+            {/* Change {blog.coverImage && ...} to this: */}
+            {blog?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={blog.coverImage.asset.gatsbyImageData}
                 alt={blog.coverImage.alt || blog.title}
@@ -7604,12 +7815,12 @@ import { GatsbyImage } from "gatsby-plugin-image";
 import React from "react";
 import BlogGrid from "../components/blog/BlogGrid";
 import MyPortableText from "../components/MyPortableText";
-import PageHeader from "../components/PageHeader";
 import PageSpace from "../components/PageSpace";
 import SEO from "../components/seo";
 import { SingleCategoryStyles } from "../styles/category/SingleCategoryStyles";
+import { SectionTitle } from "../components/typography/Title";
+import SectionDivider from "../components/SectionDivider"; // <-- Imported Divider
 
-/// category id parameter is being dynamically accessed from context in gatsby-node
 export const query = graphql`
   query SingleCategory($id: String!) {
     sanityCategory(id: { eq: $id }) {
@@ -7652,22 +7863,49 @@ function SingleCategory({ data }) {
   const blogs = data.allSanityBlog.nodes;
 
   return (
-    <PageSpace top={80} bottom={100}>
+    <PageSpace top={100} bottom={100}>
       <SingleCategoryStyles>
         <div className="container">
-          <SEO title={`Sisizathu Hub-${category.title}`} />
-          <PageHeader title={category.title} className="pageHeader">
-            <MyPortableText value={category._rawDescription} />
-            {/* Add the check here */}
-            {category.coverImage && (
-              <GatsbyImage
-                image={category.coverImage.asset.gatsbyImageData}
-                alt={category.coverImage.alt || category.title}
-                className="coverImage"
-              />
+          <SEO title={`Sisizathu Hub - ${category.title}`} />
+          
+          {/* INNOVATIVE CATEGORY HERO SECTION */}
+          <div className="category-hero">
+            <div className="category-hero__content">
+              <h1 className="category-title">{category.title}</h1>
+              <div className="category-description">
+                <MyPortableText value={category._rawDescription} />
+              </div>
+            </div>
+            
+            {category?.coverImage?.asset?.gatsbyImageData && (
+              <div className="category-hero__image-wrapper">
+                <GatsbyImage
+                  image={category.coverImage.asset.gatsbyImageData}
+                  alt={category.coverImage.alt || category.title}
+                  className="category-cover-image"
+                />
+              </div>
             )}
-          </PageHeader>
-          <BlogGrid blogs={blogs} />
+          </div>
+
+          {/* ELEGANT SECTION DIVIDER */}
+          <SectionDivider />
+
+          {/* RELATED POSTS GRID */}
+          <div className="category-posts-section">
+            <SectionTitle className="posts-section-title">
+              Intelligence & Assets in this Category
+            </SectionTitle>
+            
+            {blogs.length > 0 ? (
+              <BlogGrid blogs={blogs} />
+            ) : (
+              <p className="no-posts-msg">
+                We are currently compiling intelligence for this specific category. Check back soon.
+              </p>
+            )}
+          </div>
+
         </div>
       </SingleCategoryStyles>
     </PageSpace>
@@ -7675,7 +7913,6 @@ function SingleCategory({ data }) {
 }
 
 export default SingleCategory;
-
 ```
 ## `web\src\templates\single-publication.js`
 ```
@@ -7718,22 +7955,27 @@ function SinglePublication({ data }) {
         <div className="container">
           <SEO title={`Sisizathu Hub - ${publication.title}`} />
           <PageHeader title={publication.title} className="pageHeader">
-            
             {publication.targetAudience && (
-              <p style={{ color: "var(--primary)", marginBottom: "1.5rem", fontSize: "1.6rem" }}>
+              <p
+                style={{
+                  color: "var(--primary)",
+                  marginBottom: "1.5rem",
+                  fontSize: "1.6rem",
+                }}
+              >
                 <strong>Target Audience:</strong> {publication.targetAudience}
               </p>
             )}
-            
+
             <MyPortableText value={publication._rawDescription} />
-            
+
             {/*DOWNLOAD BUTTON */}
             {publication.documentUpload && (
               <div style={{ marginTop: "2rem" }}>
-                <Button 
-                  tag="a" 
-                  href={publication.documentUpload.asset.url} 
-                  target="_blank" 
+                <Button
+                  tag="a"
+                  href={publication.documentUpload.asset.url}
+                  target="_blank"
                   rel="noopener noreferrer"
                 >
                   Download / View Document
@@ -7741,14 +7983,13 @@ function SinglePublication({ data }) {
               </div>
             )}
 
-            {publication.coverImage && (
+            {publication?.coverImage?.asset?.gatsbyImageData && (
               <GatsbyImage
                 image={publication.coverImage.asset.gatsbyImageData}
                 alt={publication.coverImage.alt || publication.title}
                 className="coverImage"
               />
             )}
-
           </PageHeader>
         </div>
       </SingleCategoryStyles>
