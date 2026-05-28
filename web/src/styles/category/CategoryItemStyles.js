@@ -12,7 +12,12 @@ export const CategoryItemStyles = styled.div`
   .activity-image {
     width: 100%;
     height: 100%;
-    object-fit: cover !important; /* Fills the frame uniformly, crops cleanly */
+    object-fit: fill !important; 
+    
+    img {
+      object-fit: fill !important;
+    }
+    
     transition: transform 0.4s ease;
   }
 

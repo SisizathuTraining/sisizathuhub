@@ -15,6 +15,7 @@ function ActivityItem({ title, description, slug, image }) {
             image={image.asset.gatsbyImageData}
             alt={image.alt || title}
             className="activity-image"
+            objectFit="fill"
           />
         </div>
       )}
