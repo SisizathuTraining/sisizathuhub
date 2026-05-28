@@ -8,7 +8,14 @@ function Logo() {
   const height = 50;
   return (
     <LogoStyles to="/">
-      <StaticImage src="../images/sisizathuhub.jpg" width={width} height={height} />
+      <StaticImage 
+        src="../images/sisizathuhub.jpg" 
+        width={width} 
+        height={height} 
+        /* These two lines force the image to distort and squeeze into the 50x50 box */
+        objectFit="fill"
+        imgStyle={{ objectFit: "fill" }}
+      />
     </LogoStyles>
   );
 }
